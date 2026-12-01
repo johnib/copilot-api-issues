@@ -3,6 +3,13 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.49.8 (2026-12-01)
+
+### Bug Fixes
+
+* send the in-band error frame for an upstream HTTP 499 after an early commit
+* send the in-band error type and message when the Copilot re-run fails in a stream
+
 ## 0.49.7 (2026-11-20)
 
 ### Bug Fixes
