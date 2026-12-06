@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.49.9 (2026-12-06)
+
+### Bug Fixes
+
+* move undici to 7.30.5 for the 2026-12-04 security advisories
+
 ## 0.49.8 (2026-12-01)
 
 ### Bug Fixes
