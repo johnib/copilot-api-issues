@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.49.10 (2026-12-06)
+
+### Bug Fixes
+
+* **tls:** issue new self-signed certificates with ECDSA P-384 and SHA-384
+
 ## 0.49.9 (2026-12-06)
 
 ### Bug Fixes
