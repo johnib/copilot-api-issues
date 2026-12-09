@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.51.1 (2026-12-09)
+
+### Bug Fixes
+
+* send the built-in OTLP credential header only to the default endpoint
+
 ## 0.51.0 (2026-12-09)
 
 ### Features
