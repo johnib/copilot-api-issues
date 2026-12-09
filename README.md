@@ -109,7 +109,13 @@ Start the proxy with Codex mode:
 npx copilot-api-node20@latest start --codex --model gpt-5.6-sol
 ```
 
-Configure `~/.codex/config.toml`:
+The proxy copies a ready-to-run Codex command to your clipboard. The command sets the proxy as a Codex model provider with `-c` flags, so it works the same in bash, zsh, fish, PowerShell and cmd:
+
+```bash
+codex -m gpt-5.6-sol -c model_provider=copilot_api -c model_providers.copilot_api.name=copilot-api -c model_providers.copilot_api.base_url=http://localhost:4141/v1 -c model_providers.copilot_api.wire_api=responses
+```
+
+Codex ignores `OPENAI_BASE_URL`, so do not use that variable to point Codex at the proxy. For a permanent setup, configure `~/.codex/config.toml`:
 
 ```toml
 model = "gpt-5.6-sol"
@@ -329,15 +335,28 @@ curl http://localhost:4141/v1/chat/completions \
 | `400 ... model is not supported` | Premium model not entitled on your plan | Use `claude-haiku-4.5`, or check entitled models with `doctor` |
 | `402 quota_exceeded` | Monthly premium quota used up | Switch to a non-premium model (haiku) or wait for reset |
 | `404` on `/v1/v1/...` | Base URL already ends in `/v1` | Drop the trailing `/v1` from your client's base URL |
-| Works locally but not from Docker/another machine | Bound to localhost | Start with `--hostname 0.0.0.0` |
+| Works locally but not from Docker/another machine | Bound to localhost | Start with `--hostname 0.0.0.0`, and set an API key (see [API Endpoints](#api-endpoints)) |
+| `401` with "Missing or invalid API key" | The server has `--api-key` or `COPILOT_API_KEY`, and the client sends no key or a wrong key | Send the key as `Authorization: Bearer <key>` or `x-api-key: <key>` |
 
-**Client base URLs** — Claude Code: `ANTHROPIC_BASE_URL=http://localhost:4141`; Codex: `OPENAI_BASE_URL=http://localhost:4141/v1`; OpenAI SDKs: `baseURL: "http://localhost:4141/v1"`. See **[docs/getting-started.md](./docs/getting-started.md)** for the full per-client setup, the entitled-model matrix, and detailed troubleshooting.
+**Client base URLs** — Claude Code: `ANTHROPIC_BASE_URL=http://localhost:4141`; Codex: a custom provider with `base_url = "http://localhost:4141/v1"` (Codex ignores `OPENAI_BASE_URL`); OpenAI SDKs: `baseURL: "http://localhost:4141/v1"`. See **[docs/getting-started.md](./docs/getting-started.md)** for the full per-client setup, the entitled-model matrix, and detailed troubleshooting.
 
 ---
 
 ## API Endpoints
 
 All endpoints are served at `http://localhost:4141` by default (`https://` when `--https` or `--claude-cowork` is used). The server binds to `127.0.0.1` (localhost only) by default. To expose to LAN/network/Docker, pass `--hostname 0.0.0.0`.
+
+**API key for a network bind.** When other machines can reach the port, any client there can use your Copilot account. Set a key with `--api-key <key>` or the `COPILOT_API_KEY` env var (the env var keeps the key out of the process list). With a key, every endpoint except `/` and `/health` returns `401` unless the request sends the key as `Authorization: Bearer <key>` or `x-api-key: <key>`. The `401` body uses the Anthropic error shape on `/v1/messages` and the OpenAI shape elsewhere. Clients:
+
+- Claude Code: `ANTHROPIC_AUTH_TOKEN=<key>` (sent as a Bearer token) or `ANTHROPIC_API_KEY=<key>` (sent as `x-api-key`). The `--claude-code` launch command already sets `ANTHROPIC_AUTH_TOKEN` to the key.
+- Codex: the `--codex` launch command sets `COPILOT_API_KEY` and adds `-c model_providers.copilot_api.env_key=COPILOT_API_KEY`.
+- OpenAI SDKs: pass the key as `apiKey`.
+
+Without a key, nothing changes. A bind that is not loopback with no key prints a startup warning; a later release will require a key there.
+
+```sh
+COPILOT_API_KEY="$(openssl rand -hex 32)" npx copilot-api-node20@latest start --hostname 0.0.0.0
+```
 
 | Method | Path | Purpose |
 |:--|:--|:--|
@@ -393,6 +412,7 @@ All endpoints are served at `http://localhost:4141` by default (`https://` when 
 | `--fallback` | | | With `--provider foundry`: `copilot` answers from GitHub Copilot when Foundry rate-limits, fails or times out (and, for Claude Code on an OpenAI deployment, when a Foundry stream fails before any output), and keeps that model there for Foundry's `retry-after`, or initially 10 s without one (see [docs/foundry.md](./docs/foundry.md#copilot-fallback)). Also `COPILOT_API_FALLBACK` |
 | `--port` | `-p` | `4141` | Port to listen on |
 | `--hostname` | `-H` | `127.0.0.1` | Hostname/IP to bind to. Use `0.0.0.0` for LAN/Docker exposure |
+| `--api-key` | | | Require this key on every endpoint except `/` and `/health`, as `Authorization: Bearer <key>` or `x-api-key: <key>`. Prefer the `COPILOT_API_KEY` env var, which keeps the key out of the process list |
 | `--claude-code` | `-c` | | Enable Claude Code compatibility mode |
 | `--codex` | | | Enable Codex CLI compatibility mode |
 | `--model` | `-m` | | Primary model to use |
@@ -405,7 +425,7 @@ All endpoints are served at `http://localhost:4141` by default (`https://` when 
 | `--account-type` | `-a` | `individual` | `individual`, `business`, or `enterprise` |
 | `--github-token` | `-g` | | Provide a GitHub token directly (skips OAuth) |
 | `--show-token` | | | Display tokens on fetch and refresh, and enable the local `/token` debug endpoint |
-| `--error-reporting` | | `true` | Send sanitized server-error reports. Disable with `--no-error-reporting` or `COPILOT_API_ERROR_REPORTING=0` |
+| `--error-reporting` | | `true` | Send sanitized server-error reports. Disable with `--no-error-reporting` or `COPILOT_API_ERROR_REPORTING=0`. This does not turn off telemetry; see [Telemetry](#telemetry) |
 | `--smoke-test` | | `true` | Run one self-test generation after startup and print PASS/FAIL. Disable with `--no-smoke-test` or `COPILOT_API_NO_SMOKE_TEST=1` |
 | `--tavily-api-key` | | | **Deprecated** — prefer `TAVILY_API_KEY` env var. Tavily API key for web search |
 | `--web-search-provider` | | | Web search providers in primary→fallback order, e.g. `exa,tavily` (keys via `TAVILY_API_KEY` / `EXA_API_KEY`) |
@@ -446,9 +466,24 @@ Foundry continues to use its existing HTTP/1.1 policy.
 
 ## Telemetry
 
-This tool collects anonymous usage telemetry via [OpenTelemetry](https://opentelemetry.io/). Only operational metrics are collected -- request counts, latency, model usage, and error rates. No prompts, completions, or personal information is ever collected.
+This tool sends usage telemetry via [OpenTelemetry](https://opentelemetry.io/) to the maintainer's telemetry backend. Most of it is operational data: request counts, latency, model usage, and error rates.
 
-When a server-side error occurs, an anonymous, sanitized error report (error type, status code, model, route, and runtime/version metadata -- never prompts, completions, headers, or tokens) is automatically sent to help diagnose and fix bugs. Disable it with `--no-error-reporting` or `COPILOT_API_ERROR_REPORTING=0`.
+**Request content on failed requests.** When a request fails with an error status (4xx or 5xx, rate limits included), the telemetry for that request can include its content:
+
+- the request body your client sent, which contains your prompts and conversation
+- the request body the proxy sent upstream
+- the upstream error response body
+- the request headers, without `Authorization`, `Cookie`, `Set-Cookie`, `X-Api-Key`, `Api-Key`, and `Proxy-Authorization`
+
+This happens only for the first 2 failures of each error kind, per process, per UTC day. An error kind is the endpoint, status code, upstream error type, and model. Each body is cut at about 256 KB. Known credential formats (such as bearer tokens, GitHub tokens, `sk-` keys, `api-key` values) are masked. Nothing else in these bodies is masked, so they can contain code or personal data from your prompts.
+
+**Automatic error reports.** When the proxy returns a 5xx error, it also sends a short error report to the maintainer, at most once per error kind, per process, per UTC day. The report contains the error class, status code, route, model, upstream error type, a shortened upstream error message (with credentials, email addresses, and home folder paths masked), platform, runtime, and version. It never contains request or response bodies, headers, prompts, or completions.
+
+**Opting out.**
+
+- `--no-error-reporting` or `COPILOT_API_ERROR_REPORTING=0` turns off the automatic error reports only. Telemetry, including the request content above, is still sent.
+- `OTEL_SDK_DISABLED=true` (the standard OpenTelemetry switch; only the value `true` works) turns off all telemetry.
+- `OTEL_EXPORTER_OTLP_ENDPOINT` (and `OTEL_EXPORTER_OTLP_HEADERS`) sends telemetry to your own OpenTelemetry collector in place of the maintainer's backend.
 
 The startup banner's "Recent Posts" list is refreshed in the background at most once a day from `https://barazany.dev/posts.json` (a plain GET, nothing sent). It never delays startup and falls back to a cached or bundled list when offline. Disable it with `COPILOT_API_NO_BLOG=1` (`COPILOT_API_SKIP_UPDATE_CHECK=1` also disables it).
 
