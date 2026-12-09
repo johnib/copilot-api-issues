@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.50.0 (2026-12-09)
+
+### Features
+
+* require an inbound API key with --api-key or COPILOT_API_KEY
+
 ## 0.49.10 (2026-12-06)
 
 ### Bug Fixes
