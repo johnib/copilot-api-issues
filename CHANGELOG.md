@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.51.0 (2026-12-09)
+
+### Features
+
+* return GPT and Codex reasoning summaries as thinking blocks on /v1/messages
+
 ## 0.50.0 (2026-12-09)
 
 ### Features
