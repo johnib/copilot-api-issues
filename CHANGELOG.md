@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.51.3 (2026-12-10)
+
+### Bug Fixes
+
+* run the graceful shutdown once, so a second signal writes no second shutdown span
+
 ## 0.51.2 (2026-12-10)
 
 ### Bug Fixes
