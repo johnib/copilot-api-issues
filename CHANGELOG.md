@@ -3,6 +3,14 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.51.2 (2026-12-10)
+
+### Bug Fixes
+
+* drop request and response bodies from error spans with --no-error-reporting
+* keep the root span request attributes when the process memory read fails
+* use bash syntax for the launch command in Git Bash and MSYS2 on Windows
+
 ## 0.51.1 (2026-12-09)
 
 ### Bug Fixes
