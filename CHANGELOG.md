@@ -3,6 +3,13 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.51.4 (2026-12-13)
+
+### Bug Fixes
+
+* do not terminate a token-count worker that already exited
+* read no body before the inbound key check, accept all loopback spellings, add a key to the doctor hint
+
 ## 0.51.3 (2026-12-10)
 
 ### Bug Fixes
