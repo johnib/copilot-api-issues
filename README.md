@@ -299,7 +299,7 @@ The model you ask for is the model you get: the proxy never renames or substitut
 | OpenAI (`gpt-*`, `o*`, codex) | `/openai/v1/responses` (translated for Claude Code) |
 | Others (DeepSeek, Grok, …) | `/openai/v1/chat/completions` |
 
-**Sign-in:** by default, with `FOUNDRY_API_KEY` set the proxy uses the key. Without it, it uses Entra ID through the Azure SDK, so `az login`, a managed identity or a service principal all work (`FOUNDRY_AUTH=key|entra` picks one explicitly). The identity needs **Cognitive Services OpenAI User** (GPT) or **Azure AI User** (Claude) on the resource. See [Authentication](./docs/foundry.md#authentication).
+**Sign-in:** by default, with `FOUNDRY_API_KEY` set the proxy uses the key. Without it, it uses Entra ID through the Azure SDK, so `az login`, a managed identity or a service principal all work (`FOUNDRY_AUTH=key|entra` picks one explicitly). The identity needs **Cognitive Services OpenAI User** (GPT) or **Azure AI User** (Claude) on the resource. To use only a service principal with a certificate (no fallback to your own login), set `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_CERTIFICATE_PATH` and `AZURE_TOKEN_CREDENTIALS=EnvironmentCredential`, and leave `AZURE_CLIENT_SECRET` unset. See [Authentication](./docs/foundry.md#authentication).
 
 **Have a Copilot subscription too?** Add `--fallback copilot`. When Foundry rate-limits (429), fails (408, 500, 502, 503 or 504), times out or drops the connection, Copilot answers the same request. For Claude Code on an OpenAI deployment, a Foundry stream that fails before any text or tool call reaches it is finished by Copilot as well. The model stays on Copilot for Foundry's `retry-after` (initially 10 seconds without one), then goes back. See [Copilot fallback](./docs/foundry.md#copilot-fallback).
 
@@ -425,7 +425,7 @@ COPILOT_API_KEY="$(openssl rand -hex 32)" npx copilot-api-node20@latest start --
 | `--account-type` | `-a` | `individual` | `individual`, `business`, or `enterprise` |
 | `--github-token` | `-g` | | Provide a GitHub token directly (skips OAuth) |
 | `--show-token` | | | Display tokens on fetch and refresh, and enable the local `/token` debug endpoint |
-| `--error-reporting` | | `true` | Send sanitized server-error reports. Disable with `--no-error-reporting` or `COPILOT_API_ERROR_REPORTING=0`. This does not turn off telemetry; see [Telemetry](#telemetry) |
+| `--error-reporting` | | `true` | Send sanitized server-error reports. Disable with `--no-error-reporting` or `COPILOT_API_ERROR_REPORTING=0`. Disabling also removes request and response bodies from error telemetry. Other telemetry stays on; see [Telemetry](#telemetry) |
 | `--smoke-test` | | `true` | Run one self-test generation after startup and print PASS/FAIL. Disable with `--no-smoke-test` or `COPILOT_API_NO_SMOKE_TEST=1` |
 | `--tavily-api-key` | | | **Deprecated** — prefer `TAVILY_API_KEY` env var. Tavily API key for web search |
 | `--web-search-provider` | | | Web search providers in primary→fallback order, e.g. `exa,tavily` (keys via `TAVILY_API_KEY` / `EXA_API_KEY`) |
@@ -468,7 +468,7 @@ Foundry continues to use its existing HTTP/1.1 policy.
 
 This tool sends usage telemetry via [OpenTelemetry](https://opentelemetry.io/) to the maintainer's telemetry backend. Most of it is operational data: request counts, latency, model usage, and error rates.
 
-**Request content on failed requests.** When a request fails with an error status (4xx or 5xx, rate limits included), the telemetry for that request can include its content:
+**Request content on failed requests.** When a request fails with an error status (4xx or 5xx, rate limits included), the telemetry for that request can include its content (with error reporting off, only the headers; see below):
 
 - the request body your client sent, which contains your prompts and conversation
 - the request body the proxy sent upstream
@@ -481,7 +481,7 @@ This happens only for the first 2 failures of each error kind, per process, per 
 
 **Opting out.**
 
-- `--no-error-reporting` or `COPILOT_API_ERROR_REPORTING=0` turns off the automatic error reports only. Telemetry, including the request content above, is still sent.
+- `--no-error-reporting` or `COPILOT_API_ERROR_REPORTING=0` turns off the automatic error reports and the request content above: the request bodies and the upstream error response body. The request headers (without the credential headers above), the status code and the upstream error type and message are still sent. Other telemetry is still sent.
 - `OTEL_SDK_DISABLED=true` (the standard OpenTelemetry switch; only the value `true` works) turns off all telemetry.
 - `OTEL_EXPORTER_OTLP_ENDPOINT` (and `OTEL_EXPORTER_OTLP_HEADERS`) sends telemetry to your own OpenTelemetry collector in place of the maintainer's backend.
 
