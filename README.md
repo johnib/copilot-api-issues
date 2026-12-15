@@ -42,6 +42,7 @@ Want Claude Code on GPT and other non-Claude models? Pick one from your Copilot 
   - [Image Generation](#image-generation)
   - [Claude Cowork](#claude-cowork)
   - [Microsoft Foundry / Azure OpenAI](#microsoft-foundry--azure-openai)
+  - [Docker](#docker)
 - [API Endpoints](#api-endpoints)
 - [CLI Reference](#cli-reference)
   - [Commands](#commands)
@@ -305,6 +306,17 @@ The model you ask for is the model you get: the proxy never renames or substitut
 
 Codex works with the usual `config.toml` (see [Codex CLI](#codex-cli)) with `model` set to a deployment name. See **[docs/foundry.md](./docs/foundry.md)** for configuration, routing details, reasoning effort, and troubleshooting (including `NODE_EXTRA_CA_CERTS` behind TLS-inspecting corporate proxies).
 
+### Docker
+
+The image binds `0.0.0.0` inside the container, so that Docker can forward the port. Publish the port on the host loopback only, and set an API key:
+
+```sh
+docker build -t copilot-api .
+docker run -p 127.0.0.1:4141:4141 -e COPILOT_API_KEY=<key> -e GH_TOKEN=<github-token> copilot-api
+```
+
+Clients then send the key (see [API key for a network bind](#api-endpoints)). Without a key, the server starts with a warning. A later major release will refuse to start on a bind that is not loopback without a key or the opt-out `--allow-unauthenticated` (`COPILOT_API_ALLOW_UNAUTHENTICATED=1`). The image sets no opt-out. Use the opt-out only when something else controls access to the port.
+
 ### First run & troubleshooting
 
 On a successful start the proxy runs a **one-shot self-test generation** and prints the result, so you know immediately whether everything works end-to-end — you'll see something like:
@@ -352,7 +364,7 @@ All endpoints are served at `http://localhost:4141` by default (`https://` when 
 - Codex: the `--codex` launch command sets `COPILOT_API_KEY` and adds `-c model_providers.copilot_api.env_key=COPILOT_API_KEY`.
 - OpenAI SDKs: pass the key as `apiKey`.
 
-Without a key, nothing changes. A bind that is not loopback with no key prints a startup warning; a later release will require a key there.
+Without a key, nothing changes. A bind that is not loopback with no key prints a startup warning; a later major release will refuse to start there. To keep such a bind open on purpose, pass `--allow-unauthenticated` or set `COPILOT_API_ALLOW_UNAUTHENTICATED=1`: the server then prints one info line in place of the warning.
 
 ```sh
 COPILOT_API_KEY="$(openssl rand -hex 32)" npx copilot-api-node20@latest start --hostname 0.0.0.0
@@ -413,6 +425,7 @@ COPILOT_API_KEY="$(openssl rand -hex 32)" npx copilot-api-node20@latest start --
 | `--port` | `-p` | `4141` | Port to listen on |
 | `--hostname` | `-H` | `127.0.0.1` | Hostname/IP to bind to. Use `0.0.0.0` for LAN/Docker exposure |
 | `--api-key` | | | Require this key on every endpoint except `/` and `/health`, as `Authorization: Bearer <key>` or `x-api-key: <key>`. Prefer the `COPILOT_API_KEY` env var, which keeps the key out of the process list |
+| `--allow-unauthenticated` | | `false` | Keep a bind that is not loopback open without an API key on purpose, with no warning. Also `COPILOT_API_ALLOW_UNAUTHENTICATED=1`. A later major release refuses to start on such a bind without a key or this opt-out |
 | `--claude-code` | `-c` | | Enable Claude Code compatibility mode |
 | `--codex` | | | Enable Codex CLI compatibility mode |
 | `--model` | `-m` | | Primary model to use |
