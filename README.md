@@ -110,7 +110,7 @@ Start the proxy with Codex mode:
 npx copilot-api-node20@latest start --codex --model gpt-5.6-sol
 ```
 
-The proxy copies a ready-to-run Codex command to your clipboard. The command sets the proxy as a Codex model provider with `-c` flags, so it works the same in bash, zsh, fish, PowerShell and cmd:
+The proxy copies a ready-to-run Codex command to your clipboard. The command sets the proxy as a Codex model provider with `-c` flags. These flags work the same in bash, zsh, fish, PowerShell and cmd. With `--https` or an inbound API key, the command first sets `NODE_EXTRA_CA_CERTS` or `COPILOT_API_KEY` in the syntax of your shell, so paste it in the same kind of shell that started the proxy:
 
 ```bash
 codex -m gpt-5.6-sol -c model_provider=copilot_api -c model_providers.copilot_api.name=copilot-api -c model_providers.copilot_api.base_url=http://localhost:4141/v1 -c model_providers.copilot_api.wire_api=responses
