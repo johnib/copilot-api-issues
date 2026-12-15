@@ -3,6 +3,13 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.51.5 (2026-12-15)
+
+### Bug Fixes
+
+* keep the M1 merge lock of a running call and fix the SIGKILL test flakes, closes [johnib/copilot-api#1405](https://github.com/johnib/copilot-api/issues/1405)
+* send image calls with Connection: close, so an idle keep-alive close cannot cut a whole answer, closes [johnib/copilot-api#1022](https://github.com/johnib/copilot-api/issues/1022)
+
 ## 0.51.4 (2026-12-13)
 
 ### Bug Fixes
