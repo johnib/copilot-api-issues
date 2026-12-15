@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.52.0 (2026-12-15)
+
+### Features
+
+* add --allow-unauthenticated and warn that a later release requires a key on a network bind
+
 ## 0.51.5 (2026-12-15)
 
 ### Bug Fixes
