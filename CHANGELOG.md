@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.52.1 (2026-12-18)
+
+### Bug Fixes
+
+* show GPT commentary in Claude Code before tool pauses, closes [johnib/copilot-api#1427](https://github.com/johnib/copilot-api/issues/1427)
+
 ## 0.52.0 (2026-12-15)
 
 ### Features
