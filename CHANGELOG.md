@@ -3,6 +3,14 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.52.2 (2026-12-20)
+
+### Bug Fixes
+
+* give OpenAI routes an OpenAI 413 body with a code, sizes and a no-retry hint, closes [johnib/copilot-api#1437](https://github.com/johnib/copilot-api/issues/1437)
+* re-run a Foundry 400 for too many images once on Copilot, closes [johnib/copilot-api#1436](https://github.com/johnib/copilot-api/issues/1436)
+* retry Foundry 400 invalid_encrypted_content without the foreign reasoning item, closes [johnib/copilot-api#1433](https://github.com/johnib/copilot-api/issues/1433)
+
 ## 0.52.1 (2026-12-18)
 
 ### Bug Fixes
