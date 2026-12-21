@@ -3,6 +3,16 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.0 (2026-12-21)
+
+### Bug Fixes
+
+* keep the Codex Responses Lite additional_tools item on the Copilot path, closes [johnib/copilot-api#1471](https://github.com/johnib/copilot-api/issues/1471)
+
+### Features
+
+* record stream and input composition on /v1/responses, closes [johnib/copilot-api#1472](https://github.com/johnib/copilot-api/issues/1472)
+
 ## 0.52.2 (2026-12-20)
 
 ### Bug Fixes
