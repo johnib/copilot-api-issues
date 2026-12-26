@@ -3,6 +3,13 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.1 (2026-12-26)
+
+### Bug Fixes
+
+* end a silent /v1/responses stream after 240 s, closes [johnib/copilot-api#1435](https://github.com/johnib/copilot-api/issues/1435)
+* give the web search result content to the model as a text block, closes [johnib/copilot-api#1478](https://github.com/johnib/copilot-api/issues/1478)
+
 ## 0.53.0 (2026-12-21)
 
 ### Bug Fixes
