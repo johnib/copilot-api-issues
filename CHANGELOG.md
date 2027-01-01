@@ -3,6 +3,14 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.3 (2027-01-01)
+
+### Bug Fixes
+
+* accept a streamed image edit that ends with the model, and check the wire with generated inputs
+* close the bodies of the update check and the health probe, and guard 24 past breakages
+* type each wire format, upstream call and error so that a missing case does not compile, closes [johnib/copilot-api#1459](https://github.com/johnib/copilot-api/issues/1459) [johnib/copilot-api#1469](https://github.com/johnib/copilot-api/issues/1469) [johnib/copilot-api#1514](https://github.com/johnib/copilot-api/issues/1514)
+
 ## 0.53.2 (2027-01-01)
 
 ### Bug Fixes
