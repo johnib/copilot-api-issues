@@ -3,6 +3,14 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.5 (2027-01-01)
+
+### Bug Fixes
+
+* answer 502 for an upstream redirect, stop waits of a client that left, and cross each fault with each route, closes [johnib/copilot-api#1511](https://github.com/johnib/copilot-api/issues/1511) [johnib/copilot-api#1515](https://github.com/johnib/copilot-api/issues/1515)
+* bound cleanups and flag waits, keep the GitHub token out of debug logs, and make the input guards general, closes [johnib/copilot-api#1571](https://github.com/johnib/copilot-api/issues/1571)
+* refresh each Copilot token in its own time, and run the nightly wire search on Bun 1.4.5, closes [johnib/copilot-api#1573](https://github.com/johnib/copilot-api/issues/1573)
+
 ## 0.53.4 (2027-01-01)
 
 ### Bug Fixes
