@@ -3,6 +3,14 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.2 (2027-01-01)
+
+### Bug Fixes
+
+* check the shipped package, the workflows and the release path
+* give a retryable 503 for every transport failure and guard the error taxonomy
+* set the error type of rejected requests and add lint guards for past bugs, closes [johnib/copilot-api#1444](https://github.com/johnib/copilot-api/issues/1444)
+
 ## 0.53.1 (2026-12-26)
 
 ### Bug Fixes
