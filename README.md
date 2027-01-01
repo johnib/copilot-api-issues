@@ -393,6 +393,8 @@ COPILOT_API_KEY="$(openssl rand -hex 32)" npx copilot-api-node20@latest start --
 | `GET` | `/usage` | GitHub Copilot usage and quota information |
 | `GET` | `/token` | Copilot token debug endpoint; disabled unless started with `--show-token` |
 
+**Request size limit.** A request body is limited to 32 MiB (33,554,432 bytes) on every endpoint except image edits (100 MB). This is also the Copilot cap for `/v1/responses`. A larger request gets `413` before the proxy sends anything upstream. On the OpenAI endpoints (`/v1/responses`, `/v1/chat/completions`, `/v1/embeddings`, `/v1/decisions` and their forms without `/v1`) the body has the OpenAI shape, with `error.code` `request_too_large`, `error.limit_bytes` and `error.received_bytes`; `/v1/messages` keeps the Anthropic shape. A retry of the same conversation fails again: in Codex, go back in the thread to before the turn that added the large content (often images or large tool output), or start a new thread.
+
 ---
 
 ## CLI Reference
@@ -406,7 +408,7 @@ COPILOT_API_KEY="$(openssl rand -hex 32)" npx copilot-api-node20@latest start --
 | `copilot-api check-usage` | Display Copilot usage quota (credits, spend, burn rate) |
 | `copilot-api check-usage --watch` | Same, refreshed on an interval (`--interval <seconds>`, default 60, min 10) |
 | `copilot-api doctor` | Diagnose your setup end-to-end (token, auth, entitlement, models, one real generation) and print exact fixes |
-| `copilot-api debug` | Print diagnostic information |
+| `copilot-api debug` | Print diagnostic information (`--json` for JSON) |
 | `copilot-api cowork-setup` | Manage Claude Cowork OS-level setup |
 
 ### `start` Flags
@@ -459,7 +461,7 @@ Manage [Tailscale](https://tailscale.com)-based HTTPS for Claude Cowork.
 |:--|:--|
 | `cowork-setup doctor` | Diagnose Tailscale + cert status |
 | `cowork-setup install` | Generate a Tailscale TLS certificate for Cowork |
-| `cowork-setup revert` | Remove the generated cert files |
+| `cowork-setup revert` | Remove the generated cert files (`--yes` skips the question) |
 
 Requires Tailscale installed and connected (`tailscale up`). See [docs/claude-cowork.md](./docs/claude-cowork.md).
 
