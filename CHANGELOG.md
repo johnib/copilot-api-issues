@@ -3,6 +3,15 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.4 (2027-01-01)
+
+### Bug Fixes
+
+* answer 504 when an upstream body read is aborted on Bun 1.3, closes [johnib/copilot-api#1566](https://github.com/johnib/copilot-api/issues/1566)
+* keep refusals, model names and deep requests whole, and guard translators and body readers with general rules
+* keep the newest Copilot token, pause the Entra renewal retries, and guard errors and state with general rules, closes [johnib/copilot-api#1454](https://github.com/johnib/copilot-api/issues/1454)
+* record why a probe, a token refresh and a broken answer failed, and check each required attribute, closes [johnib/copilot-api#1493](https://github.com/johnib/copilot-api/issues/1493) [johnib/copilot-api#1494](https://github.com/johnib/copilot-api/issues/1494)
+
 ## 0.53.3 (2027-01-01)
 
 ### Bug Fixes
