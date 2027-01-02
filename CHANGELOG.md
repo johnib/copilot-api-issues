@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.17 (2027-01-02)
+
+### Bug Fixes
+
+* ship the token tables as data files, not as text in a chunk
+
 ## 0.53.16 (2027-01-02)
 
 ### Bug Fixes
