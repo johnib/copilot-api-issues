@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.13 (2027-01-02)
+
+### Bug Fixes
+
+* an offline connectivity probe span no longer carries the last successful endpoint
+
 ## 0.53.12 (2027-01-02)
 
 ### Bug Fixes
