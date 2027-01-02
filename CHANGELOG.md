@@ -3,6 +3,13 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.11 (2027-01-02)
+
+### Bug Fixes
+
+* Foundry deployment discovery uses the 600 s inference timeou, closes [johnib/copilot-api#1451](https://github.com/johnib/copilot-api/issues/1451)
+* Foundry fallback in /v1/messages 32-42 s on-demand token ref
+
 ## 0.53.10 (2027-01-02)
 
 ### Bug Fixes
