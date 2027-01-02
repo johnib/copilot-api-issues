@@ -3,6 +3,18 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.8 (2027-01-02)
+
+### Bug Fixes
+
+* count the text and the images of a document and of a search result in count_tokens
+* do not repeat a connect timeout in-process, so the 503 comes after one timeout, closes [johnib/copilot-api#1447](https://github.com/johnib/copilot-api/issues/1447)
+* doctor names the real GitHub failure class, and the usage GET uses the short timeout, closes [johnib/copilot-api#1602](https://github.com/johnib/copilot-api/issues/1602) [johnib/copilot-api#1603](https://github.com/johnib/copilot-api/issues/1603)
+* keep a model that one Copilot models refresh lacks
+* keep provider key headers out of telemetry with one shared header list, closes [johnib/copilot-api#1593](https://github.com/johnib/copilot-api/issues/1593)
+* probe the GitHub path that has no quota, so an idle proxy does not use the 60 requests per hour of the IP address, closes [johnib/copilot-api#1487](https://github.com/johnib/copilot-api/issues/1487)
+* retry a transient failure of the GitHub sign-in calls at boot, closes [johnib/copilot-api#1456](https://github.com/johnib/copilot-api/issues/1456)
+
 ## 0.53.7 (2027-01-02)
 
 ### Bug Fixes
