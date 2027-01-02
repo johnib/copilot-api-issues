@@ -3,6 +3,15 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.14 (2027-01-02)
+
+### Bug Fixes
+
+* drain open requests on a shutdown signal and export their root spans, closes [johnib/copilot-api#1488](https://github.com/johnib/copilot-api/issues/1488)
+* record presence and a fixed shape for inbound credential headers on the root span, closes [johnib/copilot-api#1466](https://github.com/johnib/copilot-api/issues/1466) [johnib/copilot-api#1625](https://github.com/johnib/copilot-api/issues/1625)
+* remove the claude-haiku-4.5 advice from the self-test texts and the documents, closes [johnib/copilot-api#1490](https://github.com/johnib/copilot-api/issues/1490)
+* send effort max to the Copilot /responses upstream as the client sent it
+
 ## 0.53.13 (2027-01-02)
 
 ### Bug Fixes
