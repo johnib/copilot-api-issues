@@ -102,6 +102,8 @@ npx copilot-api-node20@latest start \
   --small-model claude-haiku-4.5
 ```
 
+The picker lists the models that your Copilot policy disables last, marked `(disabled by your Copilot policy)`. `--model` and `--small-model` accept such a model with a warning.
+
 ### Codex CLI
 
 Start the proxy with Codex mode:
@@ -110,7 +112,7 @@ Start the proxy with Codex mode:
 npx copilot-api-node20@latest start --codex --model gpt-5.6-sol
 ```
 
-The proxy copies a ready-to-run Codex command to your clipboard. The command sets the proxy as a Codex model provider with `-c` flags. These flags work the same in bash, zsh, fish, PowerShell and cmd. With `--https` or an inbound API key, the command first sets `NODE_EXTRA_CA_CERTS` or `COPILOT_API_KEY` in the syntax of your shell, so paste it in the same kind of shell that started the proxy:
+The proxy copies a ready-to-run Codex command to your clipboard. The command sets the proxy as a Codex model provider with `-c` flags. These flags work the same in bash, zsh, fish, PowerShell and cmd. With `--https` or an inbound API key, the command first sets `CODEX_CA_CERTIFICATE` or `COPILOT_API_KEY` in the syntax of your shell, so paste it in the same kind of shell that started the proxy:
 
 ```bash
 codex -m gpt-5.6-sol -c model_provider=copilot_api -c model_providers.copilot_api.name=copilot-api -c model_providers.copilot_api.base_url=http://localhost:4141/v1 -c model_providers.copilot_api.wire_api=responses
@@ -325,7 +327,7 @@ On a successful start the proxy runs a **one-shot self-test generation** and pri
 Self-test passed — generation works via claude-haiku-4.5 (612ms). Point your client at http://127.0.0.1:4141
 ```
 
-If it fails, the line tells you why (e.g. no Copilot entitlement, premium quota exhausted, model not supported on your plan). It spends one generation per boot (preferring a cheap, non-premium model when available); disable it with `--no-smoke-test` (or `COPILOT_API_NO_SMOKE_TEST=1`) — e.g. in CI or if you restart frequently.
+If it fails, the line tells you why (e.g. no Copilot entitlement, AI credits used up, model not supported on your plan). It spends one generation per boot (preferring a small, low-cost model when available) and it can use AI credits; disable it with `--no-smoke-test` (or `COPILOT_API_NO_SMOKE_TEST=1`) — e.g. in CI or if you restart frequently.
 
 **Stuck? Run the doctor.** It checks your token, auth, Copilot entitlement, model catalog, and one real generation, then tells you exactly what to fix:
 
@@ -333,19 +335,19 @@ If it fails, the line tells you why (e.g. no Copilot entitlement, premium quota 
 npx copilot-api-node20@latest doctor
 ```
 
-Quick smoke test from another terminal (no client needed):
+Quick smoke test from another terminal (no client needed). Replace `<model>` with the model that the self-test line names:
 
 ```bash
 curl http://localhost:4141/v1/chat/completions \
   -H 'content-type: application/json' \
-  -d '{"model":"claude-haiku-4.5","messages":[{"role":"user","content":"ping"}],"max_tokens":1}'
+  -d '{"model":"<model>","messages":[{"role":"user","content":"ping"}],"max_tokens":1}'
 ```
 
 | Symptom | Likely cause | Fix |
 |:--|:--|:--|
 | Client connects but nothing happens | Client not pointed at the proxy | Set the base URL (see below); run `doctor` |
-| `400 ... model is not supported` | Premium model not entitled on your plan | Use `claude-haiku-4.5`, or check entitled models with `doctor` |
-| `402 quota_exceeded` | Monthly premium quota used up | Switch to a non-premium model (haiku) or wait for reset |
+| `400 ... model is not supported` | Your account cannot use this model | Use the model that the self-test or `doctor` reports as "works via" |
+| `402 quota_exceeded` | AI credits or spending budget used up | Other models, also small ones, will probably fail too. Run `check-usage` to see the reset date and the overage setting |
 | `404` on `/v1/v1/...` | Base URL already ends in `/v1` | Drop the trailing `/v1` from your client's base URL |
 | Works locally but not from Docker/another machine | Bound to localhost | Start with `--hostname 0.0.0.0`, and set an API key (see [API Endpoints](#api-endpoints)) |
 | `401` with "Missing or invalid API key" | The server has `--api-key` or `COPILOT_API_KEY`, and the client sends no key or a wrong key | Send the key as `Authorization: Bearer <key>` or `x-api-key: <key>` |
@@ -482,6 +484,8 @@ Foundry continues to use its existing HTTP/1.1 policy.
 ## Telemetry
 
 This tool sends usage telemetry via [OpenTelemetry](https://opentelemetry.io/) to the maintainer's telemetry backend. Most of it is operational data: request counts, latency, model usage, and error rates.
+
+**Credential headers.** The telemetry never contains the value of these request headers: `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie`, `X-Api-Key`, `Api-Key`, `Ocp-Apim-Subscription-Key`, `X-Goog-Api-Key` and `X-Honeycomb-Team`. For each request it records only whether such a header was sent, and for `Authorization` two words from fixed lists, such as `bearer opaque`: the scheme, and whether the key is empty or starts with one of the GitHub token type prefixes (such as `ghu_`). No hash, no length and no other part of the value is recorded. Each other request header is recorded as sent.
 
 **Request content on failed requests.** When a request fails with an error status (4xx or 5xx, rate limits included), the telemetry for that request can include its content (with error reporting off, only the headers; see below):
 
