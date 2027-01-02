@@ -3,6 +3,16 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.9 (2027-01-02)
+
+### Bug Fixes
+
+* end a bridged /chat/completions stream that goes silent or has no terminal event, closes [johnib/copilot-api#1611](https://github.com/johnib/copilot-api/issues/1611)
+* get the Copilot token back before the timed models refresh, closes [johnib/copilot-api#1485](https://github.com/johnib/copilot-api/issues/1485)
+* keep the error response when the diagnostics of the error handler throw, closes [johnib/copilot-api#1596](https://github.com/johnib/copilot-api/issues/1596) [johnib/copilot-api#1597](https://github.com/johnib/copilot-api/issues/1597)
+* keep the text of a Foundry in-stream error on the translated routes, closes [johnib/copilot-api#1483](https://github.com/johnib/copilot-api/issues/1483)
+* name the cause of a /health 503 on the root span, and record no error for a client that left, closes [johnib/copilot-api#1463](https://github.com/johnib/copilot-api/issues/1463) [johnib/copilot-api#1470](https://github.com/johnib/copilot-api/issues/1470)
+
 ## 0.53.8 (2027-01-02)
 
 ### Bug Fixes
