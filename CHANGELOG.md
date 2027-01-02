@@ -3,6 +3,14 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.15 (2027-01-02)
+
+### Bug Fixes
+
+* count_tokens counts a PDF document as one page, not as 0 tokens, closes [johnib/copilot-api#1458](https://github.com/johnib/copilot-api/issues/1458)
+* put policy-disabled models last and mark them in the --claude-code and --codex model prompts, closes [johnib/copilot-api#1491](https://github.com/johnib/copilot-api/issues/1491)
+* the --codex command sets CODEX_CA_CERTIFICATE with --https, closes [johnib/copilot-api#1316](https://github.com/johnib/copilot-api/issues/1316)
+
 ## 0.53.14 (2027-01-02)
 
 ### Bug Fixes
