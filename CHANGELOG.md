@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.12 (2027-01-02)
+
+### Bug Fixes
+
+* ship encode-only token tables so the first count does not wait for the decoder table, closes [johnib/copilot-api#1457](https://github.com/johnib/copilot-api/issues/1457)
+
 ## 0.53.11 (2027-01-02)
 
 ### Bug Fixes
