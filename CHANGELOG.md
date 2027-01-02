@@ -3,6 +3,14 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.7 (2027-01-02)
+
+### Bug Fixes
+
+* flush OTel before a failed start-up exits, also with --claude-code or --codex and no model list, closes [johnib/copilot-api#1480](https://github.com/johnib/copilot-api/issues/1480)
+* mask API key values, github_pat_ tokens and tokens after an escape in captured text, closes [johnib/copilot-api#1479](https://github.com/johnib/copilot-api/issues/1479)
+* send the request again with an accepted reasoning effort after the Copilot 400
+
 ## 0.53.6 (2027-01-02)
 
 ### Bug Fixes
