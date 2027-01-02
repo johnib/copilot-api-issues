@@ -3,6 +3,12 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.16 (2027-01-02)
+
+### Bug Fixes
+
+* build the token tables as JSON text so the release build takes 3 s again, not 18 s, closes [johnib/copilot-api#1661](https://github.com/johnib/copilot-api/issues/1661) [johnib/copilot-api#1693](https://github.com/johnib/copilot-api/issues/1693)
+
 ## 0.53.15 (2027-01-02)
 
 ### Bug Fixes
