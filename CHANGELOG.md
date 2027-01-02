@@ -3,6 +3,14 @@
 User-facing changes to [`copilot-api-node20`](https://www.npmjs.com/package/copilot-api-node20).
 Full list: [Releases](https://github.com/johnib/copilot-api-issues/releases).
 
+## 0.53.6 (2027-01-02)
+
+### Bug Fixes
+
+* give rate_limit_error to an upstream 429 that has a code and no type on /v1/messages, closes [johnib/copilot-api#1465](https://github.com/johnib/copilot-api/issues/1465)
+* read a retry-after date that ends in "UTC", as Copilot sends it on a 402, closes [johnib/copilot-api#1489](https://github.com/johnib/copilot-api/issues/1489)
+* rewrite a site:-only web search query for Tavily, closes [johnib/copilot-api#1468](https://github.com/johnib/copilot-api/issues/1468)
+
 ## 0.53.5 (2027-01-01)
 
 ### Bug Fixes
